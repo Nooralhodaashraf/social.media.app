@@ -1,0 +1,113 @@
+<div class="space-y-5">
+  <div>
+    <h1 class="text-2xl font-extrabold text-neutral-900">Login your account</h1>
+    <p class="text-sm text-blue-600 font-bold">log in and continue your social journey</p>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="grid gap-y-5">
+    <!-- my alert -->
+
+    <div class="relative">
+      <input
+        formControlName="email"
+        type="email"
+        id="email"
+        [class]="{
+          'border-green-700': loginForm.get('email')?.valid,
+          'border-red-700': loginForm.get('email')?.invalid && loginForm.get('email')?.touched,
+        }"
+        class="peer w-full bg-transparent border border-neutral-300 rounded-lg px-3 pt-4 pb-2 text-sm text-neutral-900 placeholder-transparent focus:border-blue-500 focus:outline-none focus:ring-0"
+        placeholder="Email Address"
+      />
+      <label
+        for="email"
+        class="absolute left-3 top text-sm text-neutral-500 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top peer-focus:text-xs peer-focus:text-blue-600"
+      >
+        Email address
+      </label>
+    </div>
+    @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+      <div
+        class="bg-red-100 border-l-4 mt-1.5 rounded-2xl border-red-500 text-red-700 p-4"
+        role="alert"
+      >
+        @if (loginForm.get('email')?.hasError('required')) {
+          <p class="font-semibold text-[.875rem]">
+            <i class="fa fa-circle text-[8px] mx-1"></i>Email is Required
+          </p>
+        }
+
+        @if (loginForm.get('email')?.hasError('email')) {
+          <p class="font-semibold text-[.875rem]">
+            <i class="fa fa-circle text-[8px] mx-1"></i>Please enter a valid email address.
+          </p>
+        }
+      </div>
+    }
+
+    <div class="relative">
+      <input
+        #password
+        formControlName="password"
+        type="password"
+        [class]="{
+          'border-green-700': loginForm.get('password')?.valid,
+          'border-red-700':
+            loginForm.get('password')?.invalid && loginForm.get('password')?.touched,
+        }"
+        id="password"
+        class="peer w-full bg-transparent border border-neutral-300 rounded-lg px-3 pt-4 pb-2 text-sm text-neutral-900 placeholder-transparent focus:border-blue-500 focus:outline-none focus:ring-0"
+        placeholder="Password"
+      />
+      <label
+        for="password"
+        class="absolute left-3 top text-sm text-neutral-500 transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-sm peer-focus:top peer-focus:text-xs peer-focus:text-blue-600"
+      >
+        password
+      </label>
+      <span
+        (click)="showPassword(password)"
+        class="absolute top-1/2 right-4 -translate-y-1/2 cursor-pointer"
+        ><i [class]="password.type === 'password' ? 'fa-eye-slash' : 'fa-eye'" class="fas"></i
+      ></span>
+    </div>
+    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+      <div
+        class="bg-red-100 border-l-4 mt-1.5 rounded-2xl border-red-500 text-red-700 p-4"
+        role="alert"
+      >
+        @if (loginForm.get('password')?.hasError('required')) {
+          <p class="font-semibold text-[.875rem]">
+            <i class="fa fa-circle text-[8px] mx-1"></i>please enter your Password
+          </p>
+        }
+        @if (loginForm.get('password')?.hasError('pattern')) {
+          <p class="font-semibold text-[.875rem]">
+            <i class="fa fa-circle text-[8px] mx-1"></i>password incorrect
+          </p>
+        }
+      </div>
+    }
+
+    <button
+      type="submit"
+      class="w-full disabled:bg-neutral-700 disabled:cursor-not-allowed bg-neutral-900 text-white font-semibold py-2.5 rounded-lg hover:bg-neutral-800 transition"
+    >
+      Login Your Account
+    </button>
+    @if (msgError) {
+      <div
+        class="bg-red-100 border-l-4 mt-1.5 rounded-2xl border-red-500 text-red-700 p-4"
+        role="alert"
+      >
+        <p class="font-semibold text-[.875rem]">
+          <i class="fa fa-circle text-[8px] mx-1"></i>{{ msgError }}
+        </p>
+      </div>
+    }
+    <a routerLink="/register" class="text-blue-600 font-bold underline">don't have account?</a>
+    <a routerLink="/forgetPassword" class="text-blue-600 font-bold underline"
+      >forget your password?</a
+    >
+  </form>
+</div>

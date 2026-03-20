@@ -1,0 +1,109 @@
+<!-- <section
+  class="relative min-h-screen flex items-center bg-no-repeat justify-center bg-rotate-90 bg-[url('/assets/imgs/bg.jpeg')] bg-cover bg-center px-4"
+>
+  <div class="absolute inset-0 bg-blue-500/40"></div>
+
+  <div class="relative">
+    <div class="md:flex md:gap-5 justify-between">
+      <div
+        class="p-8 rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl text-white"
+      >
+        <h1 class="text-3xl font-bold mb-2">Welcome Back to SocialHub App</h1>
+
+        <p class="text-white/80 mb-6">Sign in to connect people all over the world</p>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white/10 rounded-xl p-3 backdrop-blur-md">
+            <p class="font-semibold">Real-time Chat</p>
+            <span class="text-sm text-white/70">Instant messaging</span>
+          </div>
+
+          <div class="bg-white/10 rounded-xl p-3 backdrop-blur-md">
+            <p class="font-semibold">Share Media</p>
+            <span class="text-sm text-white/70">Photos & videos</span>
+          </div>
+
+          <div class="bg-white/10 rounded-xl p-3 backdrop-blur-md">
+            <p class="font-semibold">Smart Alerts</p>
+            <span class="text-sm text-white/70">Stay updated</span>
+          </div>
+
+          <div class="bg-white/10 rounded-xl p-3 backdrop-blur-md">
+            <p class="font-semibold">Communities</p>
+            <span class="text-sm text-white/70">Find your tribe</span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full max-w-md bg-white rounded-2xl p-6 shadow-lg border border-neutral-200 space-y-6"
+      >
+        <app-auth-navbar></app-auth-navbar>
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+<section
+  class="relative min-h-screen flex items-center justify-center bg-[url('/assets/imgs/bg.jpeg')] bg-cover bg-center bg-no-repeat px-6"
+>
+  <div class="absolute inset-0 bg-blue-500/40"></div>
+
+  <div class="relative md:flex w-full max-w-8xl items-center gap-10">
+    <div
+      class="md:w-1/2 p-10 rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 shadow-2xl text-white"
+    >
+      <h1 class="text-4xl font-bold mb-4">
+        Welcome to
+        <span class="text-blue-800"> Route </span> <br />Social Academy
+      </h1>
+
+      <p class="text-white/80 mb-8">
+        Connect with friends and the world around you on Route Posts.
+      </p>
+      <h2 class="text-blue-800 font-bold text-2xl">About Route Academy</h2>
+      <p class="text-white/80 mb-8">
+        Route Academy is the premier IT training center in Egypt, established in 2012. We specialize
+        in delivering high-quality training courses in programming, web development, and application
+        development. We've identified the unique challenges people may face when learning new
+        technology and made efforts to provide strategies to overcome them.
+      </p>
+      <div class="grid grid-cols-2 gap-5">
+        <div
+          class="bg-white/10 rounded-xl p-4 backdrop-blur-md hover:-translate-y-2 transform transition duration-300 hover:shadow-lg"
+        >
+          <p class="font-semibold">2012</p>
+          <span class="text-sm text-white/70">Founded</span>
+        </div>
+
+        <div
+          class="bg-white/10 rounded-xl p-4 backdrop-blur-md hover:-translate-y-2 transform transition duration-300 hover:shadow-lg"
+        >
+          <p class="font-semibold">40K+</p>
+          <span class="text-sm text-white/70">Graduates</span>
+        </div>
+
+        <div
+          class="bg-white/10 rounded-xl p-4 backdrop-blur-md hover:-translate-y-2 transform transition duration-300 hover:shadow-lg"
+        >
+          <p class="font-semibold">50+</p>
+          <span class="text-sm text-white/70">Partner Companies </span>
+        </div>
+
+        <div
+          class="bg-white/10 rounded-xl p-4 backdrop-blur-md hover:-translate-y-2 transform transition duration-300 hover:shadow-lg"
+        >
+          <p class="font-semibold">5</p>
+          <span class="text-sm text-white/70">Branches</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="bg-white rounded-2xl p-6 my-2 md:min-w-xl shadow-lg border border-neutral-200 space-y-6"
+    >
+      <app-auth-navbar></app-auth-navbar>
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</section>

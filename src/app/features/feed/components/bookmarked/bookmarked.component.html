@@ -1,0 +1,232 @@
+<div class="p-2 rounded-2xl">
+  <!-- Create Post -->
+  <form
+    #form
+    (submit)="submitForm($event, form)"
+    class="w-full bg-gray-50 backdrop-blur-xl rounded-[16px] shadow-xl shadow-body-subtle border-2 border-white/20 p-4 font-sans flex flex-col hover:bg-white/15 transition"
+  >
+    <div class="flex items-center gap-3 mb-3">
+      <img
+        [src]="currentUser.photo"
+        class="w-10 h-10 rounded-full object-cover border border-white/30"
+        [alt]="currentUser.name"
+      />
+
+      <div>
+        <span class="text-[15px] font-bold text-slate-900">{{ currentUser.name }}</span>
+
+        <div
+          class="flex items-center gap-1 w-fit bg-white/20 backdrop-blur-md hover:bg-white/30 transition text-[12px] px-3 py-1 rounded-full cursor-pointer border border-white/30 relative"
+        >
+          <!-- icon -->
+          <i class="fa-solid fa-earth-americas text-blue-600 text-[11px]"></i>
+
+          <!-- select -->
+          <select
+            formControlName="privacy"
+            class="appearance-none bg-transparent border-none outline-none focus:outline-none focus:ring-0 focus:border-0"
+          >
+            <option value="public">Public</option>
+            <option value="following">Followers</option>
+            <option value="only_me">Only Me</option>
+          </select>
+
+          <!-- arrow -->
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <textarea
+        formControlName="content"
+        class="w-full bg-white/10 backdrop-blur-md border border-gray-200 hover:border-blue-200 duration-300 shadow-lg text-shadow-zinc-500 rounded-xl p-3.5 text-[15px] text-slate-800 placeholder-slate-600 focus:outline-none focus:ring-4 focus:ring-blue-200 resize-y min-h-30"
+        placeholder="What's on your mind...?"
+      ></textarea>
+      @if (imgUrl && savedFile) {
+        <div class="img w-24 pt-2 relative">
+          <div
+            (click)="closeImge()"
+            class="absolute -top-1 -right-2 flex items-center justify-center w-6 h-6 text-xs bg-white text-gray-600 border border-gray-300 rounded-full shadow hover:bg-red-500 hover:text-white transition cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </div>
+          <img
+            [src]="imgUrl"
+            class="w-full rounded-2xl object-fit-cover cursor-pointer"
+            [alt]="savedFile.name"
+          />
+        </div>
+      }
+    </div>
+
+    <hr class="border-white/20 mb-4" />
+
+    <div class="flex items-center justify-between">
+      <input (change)="changeImge($event)" type="file" id="file" class="hidden" />
+
+      <label
+        for="file"
+        class="flex cursor-pointer items-center gap-2 text-slate-700 hover:bg-white/20 px-3 py-2 rounded-lg transition"
+      >
+        <i class="fa-regular fa-image text-green-500 text-[1.1rem]"></i>
+        <span class="text-[14px] font-semibold">Photo/video</span>
+      </label>
+
+      <button
+        class="cursor-pointer bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-lg font-bold text-[14px] flex items-center gap-2 shadow-md"
+      >
+        Post
+        <i class="fa-regular fa-paper-plane text-sm"></i>
+      </button>
+    </div>
+  </form>
+  <!-- Post -->
+  <!-- Post -->
+  @for (post of postsList; track post.id) {
+    <div
+      class="bg-white/10 backdrop-blur-xl rounded-[16px] my-4 shadow-xl border border-white/20 p-4 font-sans hover:bg-white/15 transition"
+    >
+      <!-- user details -->
+      <div class="flex items-start justify-between mb-3">
+        <div class="flex items-start gap-3">
+          <img
+            [src]="post.user.photo"
+            class="size-10 rounded-full object-cover border border-white/30"
+            [alt]="post.user.name"
+          />
+
+          <div>
+            <!-- name -->
+            <span class="text-[15px] font-bold text-slate-900 hover:underline cursor-pointer">
+              {{ post.user.name }}
+            </span>
+
+            <!-- username + date + privacy -->
+            <div class="flex items-center gap-2 text-[13px] text-slate-600 mt-1">
+              <span>{{ post.user.username }}</span>
+
+              <span>&middot;</span>
+
+              <span>{{ post.createdAt | date: 'medium' }}</span>
+
+              <!-- privacy dropdown -->
+              <div class="relative">
+                @if (post.user._id === socialUSer) {
+                  <select
+                    class="appearance-none bg-transparent border-none outline-none focus:outline-none focus:ring-0 focus:border-0"
+                  >
+                    <option [selected]="post.privacy === 'public'" value="public">Public</option>
+                    <option [selected]="post.privacy === 'following'" value="following">
+                      Followers
+                    </option>
+                    <option [selected]="post.privacy === 'only_me'" value="only_me">Only Me</option>
+                  </select>
+                } @else {
+                  <div class="badge">{{ post.privacy }}</div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- menu -->
+        <div class="relative">
+          <!-- button -->
+          <button
+            class="p-2 rounded-lg hover:bg-white/20 transition"
+            onclick="this.nextElementSibling.classList.toggle('hidden')"
+          >
+            <i class="fa-solid fa-ellipsis text-slate-600"></i>
+          </button>
+
+          <!-- menu -->
+          <div
+            class="absolute right-0 mt-2 w-36 bg-white shadow-lg rounded-xl border border-slate-200 hidden"
+          >
+            <button class="flex items-center gap-2 w-full px-3 py-2 text-sm hover:bg-slate-100">
+              <i class="fa-regular fa-bookmark text-blue-500"></i>
+              Save
+            </button>
+
+            @if (post.user._id === socialUSer) {
+              <button class="flex items-center gap-2 w-full px-3 py-2 text-sm hover:bg-slate-100">
+                <i class="fa-regular fa-pen-to-square text-green-600"></i>
+                Edit
+              </button>
+
+              <button
+                (click)="deleteOnePost(post._id)"
+                class="flex items-center gap-2 w-full px-3 py-2 text-sm hover:bg-red-50 text-red-600"
+              >
+                <i class="fa-regular fa-trash-can"></i>
+                Delete
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- post content -->
+      <div class="text-[15px] text-slate-900 mb-4">
+        <p>{{ post.body }}</p>
+
+        @if (post.image) {
+          <img
+            [src]="post.image"
+            class="w-full max-h-90 object-cover rounded-xl shadow mt-3"
+            [alt]="post.user.name"
+          />
+        }
+      </div>
+
+      <!-- stats -->
+      <div class="flex items-center justify-between text-[13px] text-slate-600 mb-3 px-1">
+        <span>{{ post.likesCount }} likes</span>
+        <div class="flex gap-3">
+          <span>{{ post.sharesCount }} shares</span>
+          <span>{{ post.commentsCount }} comment</span>
+          <span
+            [routerLink]="['/details', post._id]"
+            class="text-blue-600 hover:underline cursor-pointer"
+          >
+            View details
+          </span>
+        </div>
+      </div>
+
+      <hr class="border-white/20 mb-2" />
+
+      <!-- buttons -->
+      <div class="flex justify-between">
+        <button
+          class="flex-1 flex items-center justify-center gap-2 text-slate-700 font-semibold hover:bg-blue-600 hover:text-warning-soft duration-300 cursor-pointer py-2 rounded-lg transition"
+        >
+          <i class="fa-regular fa-thumbs-up"></i>
+          Like
+        </button>
+
+        <button
+          #com
+          class="flex-1 flex items-center hover:text-warning-soft justify-center gap-2 text-slate-700 font-semibold hover:bg-amber-500 duration-300 cursor-pointer py-2 rounded-lg transition"
+        >
+          <i class="fa-regular fa-message"></i>
+          Comment
+        </button>
+
+        <button
+          class="flex-1 flex items-center justify-center gap-2 hover:text-warning-soft text-slate-700 font-semibold hover:bg-green-500 duration-300 cursor-pointer py-2 rounded-lg transition"
+        >
+          <i class="fa-solid fa-share"></i>
+          Share
+        </button>
+      </div>
+
+      <hr class="border-white/20 my-4" />
+
+      <!-- comments -->
+      @defer (on interaction(com)) {
+        <app-comments [postId]="post._id"></app-comments>
+      }
+    </div>
+  }
+</div>

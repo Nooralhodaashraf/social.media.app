@@ -1,0 +1,97 @@
+<section class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-4">
+  <h3 class="font-bold text-[15px] mb-3 text-slate-900">{{ commentList.length }} Comments</h3>
+
+  @for (comment of commentList; track comment._id) {
+    <div class="flex gap-3 mb-4 items-start">
+      <!-- avatar -->
+      <img
+        [src]="comment.commentCreator.photo"
+        class="w-8 h-8 rounded-full object-cover border border-white/30"
+        [alt]="comment.commentCreator.name"
+      />
+
+      <div class="flex flex-col gap-2 max-w-[80%]">
+        <!-- comment bubble -->
+        <div
+          class="bg-mist-200 backdrop-blur-sm border border-white/20 rounded-2xl rounded-tl-none px-3 py-2"
+        >
+          <div>
+            <span class="block text-[13px] font-bold text-slate-800">
+              {{ comment.commentCreator.name }}
+            </span>
+            <span class="font-body text-xs text-zinc-400">{{
+              comment.createdAt | date: 'medium'
+            }}</span>
+          </div>
+
+          <p class="text-[14px] text-slate-700 leading-snug">
+            {{ comment.content }}
+          </p>
+        </div>
+
+        <!-- comment image -->
+        @if (comment.imge) {
+          <div class="relative w-28">
+            <div
+              class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 text-xs bg-white text-gray-600 border border-gray-300 rounded-full shadow hover:bg-red-500 hover:text-white transition cursor-pointer"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </div>
+
+            <img
+              [src]="comment.imge"
+              class="w-full rounded-xl object-cover cursor-pointer"
+              [alt]="savedFile.name"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- create comment -->
+  <form #form (submit)="submitFormComment($event, form)" class="flex gap-2">
+    <img
+      src="https://i.pravatar.cc/150?img=11"
+      class="w-8 h-8 rounded-full object-cover border border-white/30"
+    />
+
+    <input
+      [formControl]="content"
+      class="flex-1 bg-mist-200 backdrop-blur-md border border-white/20 rounded-xl p-2 text-[14px] outline-none"
+      placeholder="Write a comment..."
+    />
+    @if (imgUrl && savedFile) {
+      <div class="img w-24 pt-2 relative">
+        <div
+          class="absolute -top-1 -right-2 flex items-center justify-center w-6 h-6 text-xs bg-white text-gray-600 border border-gray-300 rounded-full shadow hover:bg-red-500 hover:text-white transition cursor-pointer"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+        <img
+          [src]="imgUrl"
+          class="w-full rounded-2xl object-fit-cover cursor-pointer"
+          [alt]="savedFile.name"
+        />
+      </div>
+    }
+    <div class="flex items-center justify-between">
+      <input type="file" id="file" class="hidden" />
+
+      <label
+        for="file"
+        class="flex cursor-pointer items-center gap-2 text-slate-700 hover:bg-white/20 px-3 py-2 rounded-lg transition"
+      >
+        <i
+          class="fa-regular fa-image text-green-500 hover:text-green-600 duration-300 text-[1.1rem]"
+        ></i>
+      </label>
+
+      <button
+        class="w-8 cursor-pointer h-8 rounded-full text-blue-400 hover:text-blue-500 flex items-center justify-center transition-colors"
+      >
+        <i class="fa-solid fa-paper-plane text-[13px] ms-1 mt-.5"></i>
+      </button>
+    </div>
+  </form>
+</section>

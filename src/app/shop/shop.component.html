@@ -1,0 +1,60 @@
+<section class="min-h-screen bg-gray-100 p-6 space-y-10">
+  <!-- 🔵 Section 1: Full Array -->
+  <div id="full-array" class="space-y-4">
+    <h2 class="text-2xl font-bold text-gray-800">Full Array</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-4 hover:scale-105 duration-300">
+        <img src="https://via.placeholder.com/300" class="rounded-xl mb-3" />
+        <h3 class="font-semibold text-lg">Post Title</h3>
+        <p class="text-gray-500 text-sm">This is full array item</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🟢 Section 2: filter() -->
+  <div id="filter-array" class="space-y-4">
+    <h2 class="text-2xl font-bold text-green-600">With filter()</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div
+        class="bg-white rounded-2xl shadow-md p-4 border border-green-200 hover:-translate-y-2 duration-300"
+      >
+        <img src="https://via.placeholder.com/300" class="rounded-xl mb-3" />
+        <h3 class="font-semibold text-lg">Filtered Post</h3>
+        <p class="text-gray-500 text-sm">Only bookmarked items</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🟣 Section 3: find() -->
+  <div id="find-array" class="space-y-4">
+    <h2 class="text-2xl font-bold text-purple-600">With find()</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div
+        class="bg-white rounded-2xl shadow-md p-4 border border-purple-200 hover:rotate-1 duration-300"
+      >
+        <img src="https://via.placeholder.com/300" class="rounded-xl mb-3" />
+        <h3 class="font-semibold text-lg">Found Post</h3>
+        <p class="text-gray-500 text-sm">First matched item</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔴 Section 4: map() -->
+  <div id="map-array" class="space-y-4">
+    <h2 class="text-2xl font-bold text-red-500">With map()</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div
+        class="bg-white rounded-2xl shadow-md p-4 border border-red-200 hover:scale-110 duration-300"
+      >
+        <img src="https://via.placeholder.com/300" class="rounded-xl mb-3" />
+        <h3 class="font-semibold text-lg">Mapped Post</h3>
+        <p class="text-gray-500 text-sm">Transformed data</p>
+      </div>
+    </div>
+  </div>
+</section>

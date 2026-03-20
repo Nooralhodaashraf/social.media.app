@@ -1,0 +1,46 @@
+<section>
+  <div class="container mx-auto min-h-screen p-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[220px_600px_350px] gap-7 relative">
+      <div
+        class="bg-white/10 lg:sticky lg:top-6 self-start backdrop-blur-lg border border-white/20 p-3 rounded-2xl shadow-lg"
+      >
+        <ul class="grid gap-2 text-white">
+          <li
+            class="p-3 md:col-span-2 col-span-1 bg-blue-500 shadow-lg shadow-gray-500 hover:text-blue-600 hover:bg-white/20 hover:-translate-y-1.5 duration-300 rounded-xl"
+            routerLink="posts"
+            routerLinkActive=" text-blue-700 bg-white/20"
+          >
+            <a class="flex items-center gap-2">
+              <i class="fa-solid fa-newspaper"></i>
+              Feed
+            </a>
+          </li>
+
+          <li
+            class="p-3 md:col-span-2 col-span-1 bg-blue-500 shadow-lg shadow-gray-500 hover:text-blue-600 hover:bg-white/20 hover:-translate-y-1.5 duration-300 rounded-xl"
+            routerLink="myPosts"
+            routerLinkActive=" text-blue-700 bg-white/20"
+          >
+            <a class="flex items-center gap-2">
+              <i class="fa-solid fa-wand-sparkles"></i> my Posts
+            </a>
+          </li>
+
+          <li
+            class="p-3 md:col-span-2 col-span-1 bg-blue-500 shadow-lg shadow-gray-500 hover:text-blue-600 hover:bg-white/20 hover:-translate-y-1.5 duration-300 rounded-xl"
+            routerLink="bookmarked"
+            routerLinkActive=" text-blue-700 bg-white/20"
+          >
+            <a class="flex items-center gap-2">
+              <i class="fa-solid fa-bookmark"></i>
+              saved
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="block lg:hidden"><app-suggestions></app-suggestions></div>
+      <div><router-outlet></router-outlet></div>
+      <div class="hidden lg:block"><app-suggestions></app-suggestions></div>
+    </div>
+  </div>
+</section>

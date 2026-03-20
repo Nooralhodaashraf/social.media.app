@@ -1,0 +1,121 @@
+<header class="bg-[#F5F5F5] shadow-md body-font">
+  <div class="container mx-auto flex p-4 flex-col md:flex-row justify-between items-center">
+    <!-- Logo -->
+    <div class="flex flex-row justify-between">
+      <a class="flex title-font font-semibold self-start items-center mb-4 md:mb-0">
+        <div class="w-10 h-10 flex items-center justify-center">
+          <img src="./assets/imgs/route.png" class="rounded" alt="route logo" />
+        </div>
+
+        <span class="ml-3 text-xl font-bold text-black">
+          <span class="text-blue-600">Route</span> Social Academy
+        </span>
+      </a>
+      <a
+        data-collapse-toggle="navbar-user"
+        type="button"
+        class="self-end items-center -translate-y-1/2 w-1.5/12 p-4 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+        aria-controls="navbar-user"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Open main menu</span>
+        <svg
+          class="w-6 h-6"
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="2"
+            d="M5 7h14M5 12h14M5 17h14"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <div
+      class="justify-between items-center space-x-6 text-base font-medium text-gray-700 hidden w-full md:flex md:w-auto"
+      id="navbar-user"
+    >
+      <nav class="flex flex-col md:flex-row md:space-x-6 text-base font-medium text-gray-700">
+        <a
+          routerLink="/feed"
+          routerLinkActive="text-blue-600 border-b-2 border-blue-600"
+          class="hover:text-blue-600 pb-1 transition duration-300"
+        >
+          <i class="fa fa-home"></i> Feed
+        </a>
+
+        <a
+          routerLink="/notification"
+          routerLinkActive="text-blue-600 border-b-2 border-blue-600"
+          class="hover:text-blue-600 pb-1 transition duration-300"
+        >
+          <i class="fas fa-bell"></i> Notification
+        </a>
+
+        <a
+          routerLink="/profile"
+          routerLinkActive="text-blue-600 border-b-2 border-blue-600"
+          class="hover:text-blue-600 pb-1 transition duration-300"
+        >
+          <i class="fa fa-user"></i> Profile
+        </a>
+      </nav>
+      <!-- Button -->
+
+      <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+        <button
+          type="button"
+          class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-neutral-tertiary"
+          id="user-menu-button"
+          aria-expanded="false"
+          data-dropdown-toggle="user-dropdown"
+          data-dropdown-placement="bottom"
+          class="md:ml-6 mt-4 md:mt-0 inline-flex items-center justify-between bg-linear-to-r from-blue-400 to-blue-700 text-black font-semibold py-2 px-5 rounded-lg shadow hover:scale-105 hover:shadow-lg transition"
+        >
+          <div class="rounded-full p-0.5">
+            <img
+              class="size-9 inset-s-0 rounded-full shadow-lg shadow-blue-500"
+              src="./assets/imgs/default-profile.png"
+              alt="user"
+            />
+          </div>
+          <span>my name</span>
+        </button>
+
+        <!-- Dropdown menu -->
+        <div
+          class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
+          id="user-dropdown"
+        >
+          <div class="px-4 py-3 text-sm border-b border-default">
+            <span class="block text-heading font-medium">User Name</span>
+          </div>
+          <ul class="p-2 text-sm text-body font-medium" aria-labelledby="user-menu-button">
+            <li>
+              <a
+                routerLink="change"
+                class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                ><i class="fas pr-1 fa-gear"></i>Setting</a
+              >
+            </li>
+
+            <li>
+              <a
+                (click)="logOut()"
+                class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
+                ><i class="fas pr-1 fa-sign-out"></i>Sign out</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
